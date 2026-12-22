@@ -217,8 +217,7 @@ public class MainActivity extends AppCompatActivity {
 
         TextView live = text("●  تجربة مشاهدة رياضية", 11, GREEN, true);
         hero.addView(live);
-        TextView headline = text("الماتش ديالك
-قريب ليك", 25, TEXT, true);
+        TextView headline = text("الماتش ديالك\\nقريب ليك", 25, TEXT, true);
         LinearLayout.LayoutParams headlineLp = new LinearLayout.LayoutParams(-1, -2);
         headlineLp.setMargins(0, dp(11), 0, dp(5));
         hero.addView(headline, headlineLp);
