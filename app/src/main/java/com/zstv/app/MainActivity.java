@@ -305,7 +305,6 @@ public class MainActivity extends AppCompatActivity {
         teams.addView(away, new LinearLayout.LayoutParams(0, -2, 1));
         card.addView(teams);
         card.addView(text(match.time, 11, MUTED, false));
-        pageBody.addView(card, lp);
         return card;
     }
 
@@ -350,10 +349,14 @@ public class MainActivity extends AppCompatActivity {
         List<Channel> result = new ArrayList<>();
         for (Channel c : channels) {
             boolean filterOk = "الكل".equals(selectedFilter)
-                    || ("كرة القدم".equals(selectedFilter) && c.category.toLowerCase(Locale.ROOT).contains("football"))
-                    || ("الكريكيت".equals(selectedFilter) && c.category.toLowerCase(Locale.ROOT).contains("cricket"))
+                    || ("كرة القدم".equals(selectedFilter) && (c.category.toLowerCase(Locale.ROOT).contains("football")
+                    || c.category.contains("كرة القدم")))
+                    || ("الكريكيت".equals(selectedFilter) && (c.category.toLowerCase(Locale.ROOT).contains("cricket")
+                    || c.category.contains("كريكيت") || c.category.contains("الكريكيت")))
                     || ("رياضات أخرى".equals(selectedFilter) && !c.category.toLowerCase(Locale.ROOT).contains("football")
-                    && !c.category.toLowerCase(Locale.ROOT).contains("cricket"));
+                    && !c.category.toLowerCase(Locale.ROOT).contains("cricket")
+                    && !c.category.contains("كرة القدم") && !c.category.contains("كريكيت")
+                    && !c.category.contains("الكريكيت"));
             boolean queryOk = searchQuery.isEmpty() || (c.name + " " + c.category).toLowerCase(Locale.ROOT).contains(searchQuery);
             if (filterOk && queryOk) result.add(c);
         }
